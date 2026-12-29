@@ -23,8 +23,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # GitHub's Ubuntu runner already provides Android SDK environment variables.
+      # Avoid android-actions/setup-android: its legacy "sdkmanager tools"
+      # request fails because the obsolete "tools" package is no longer published.
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
+          test -x "$ANDROID_HOME/platform-tools/adb" || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build stable Android APK
+    name: Build installable Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -35,13 +35,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build stable release APK
-        run: ./gradlew :app:assembleStableRelease --no-daemon
+      - name: Build signed stable debug APK
+        run: ./gradlew :app:assembleStableDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: power-rangers-stable-apk
-          path: app/build/outputs/apk/stable/release/*.apk
+          name: power-rangers-installable-apk
+          path: app/build/outputs/apk/stable/debug/*.apk
           if-no-files-found: error
           retention-days: 14

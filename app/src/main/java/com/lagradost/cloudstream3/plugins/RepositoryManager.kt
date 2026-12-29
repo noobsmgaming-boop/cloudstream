@@ -98,7 +98,14 @@ data class PluginWrapper(
 object RepositoryManager {
     const val ONLINE_PLUGINS_FOLDER = "Extensions"
     val PREBUILT_REPOSITORIES: Array<RepositoryData> by lazy {
-        getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES") ?: emptyArray()
+        getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES") ?: arrayOf(
+            RepositoryData(
+                iconUrl = "https://archive.org/favicon.ico",
+                name = "Official CloudStream Providers",
+                url = "https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json",
+                description = "Official extensions: Internet Archive, YouTube, Twitch and Dailymotion. Content availability and rights depend on each item."
+            )
+        )
     }
     private val GH_REGEX =
         Regex("^https://raw.githubusercontent.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/(.*)$")
